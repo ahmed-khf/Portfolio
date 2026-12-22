@@ -1,0 +1,21 @@
+name: Export web images
+on:
+  push:
+    paths: ['art/*.png']
+permissions:
+  contents: read
+jobs:
+  webp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          npm install --no-save --no-audit --no-fund sharp@0.34.3
+          node art/export.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-images
+          path: exports
