@@ -1,0 +1,37 @@
+name: Portfolio checks
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'public/**'
+      - 'checks/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.55.0 lighthouse@12.8.2
+      - name: Inspect mobile, desktop and plain view
+        run: |
+          mkdir -p reports
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory public &
+          server=$!
+          trap 'kill "$server"' EXIT
+          node checks/browser.mjs
+          npx --no-install lighthouse http://127.0.0.1:4173/ --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --quiet --output=json --output-path=reports/mobile.json --only-categories=performance,accessibility,best-practices,seo
+          node checks/scores.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-checks
+          path: reports/
+          retention-days: 7
