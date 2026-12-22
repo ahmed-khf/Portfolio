@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ahmed Khaled · Plain view</title>
+  <meta name="description" content="Computer engineering student at AASTMT in Cairo, graduating July 2028. Seeking embedded systems and edge AI internships in Egypt or remotely.">
+  <meta name="theme-color" content="#f5f1e9">
+  <link rel="icon" href="ak.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="read.css">
+  
+</head>
+<body>
+  <header><a href="index.html">Visual view</a><nav><a href="cv.html">CV</a><a href="https://github.com/ahmed-khf/Portfolio">Code</a><a href="mailto:ahmed.khf@outlook.com">Email</a></nav></header>
+  <main>
+  <h1>Ahmed Khaled</h1>
+  <p><strong>Embedded systems &amp; edge AI internships</strong><br>Computer Engineering · AASTMT · July 2028</p>
+  <p>I’m a computer engineering student at AASTMT’s Smart Village campus in Cairo. I like building things that combine hardware and software.</p>
+    <p>I’m looking for embedded systems and edge AI internships in Egypt or remotely, now and in summer 2027.</p>
+  <section id="motion">
+    <h2>Motion Lab</h2>
+    <p>Six activities from phone sensors</p>
+    <p>1D CNN test accuracy was 82.83% with acceleration alone and 89.65% with rotation added. That was 201 more correct predictions, from 2,441 to 2,642 on 2,947 windows.</p>
+        <div><h3>The question</h3><p>Can a model tell walking, climbing stairs, descending stairs, sitting, standing and lying down apart using only a phone’s motion sensors?</p></div>
+        <div><h3>My role</h3><p>I ran and modified the experiment, compared the results and prepared the demo. AI generated most of the implementation under my direction.</p></div>
+        <div><h3>Test design</h3><p>Each 2.56-second window contains 128 readings from six channels. Adjacent windows share half their samples. I kept each person in one split to prevent overlapping readings from crossing into the test set. Training, validation and testing used 17, 4 and 9 people respectively.</p></div>
+        <div><h3>The decision</h3><p>The LSTM got 2,644 of 2,947 test windows right. The 1D CNN got 2,642 right. For the demo I chose the CNN because its median laptop CPU time was 0.210 ms per window, compared with 0.528 ms for the LSTM.</p></div>
+        <div><h3>Where it struggled</h3><p>The LSTM confused sitting and standing in 150 of its 303 errors. With one training run per model, the two-window difference is too small to call a reliable winner.</p></div>
+        <div><h3>Status and next test</h3><p>The demo replays recorded data. The next test is to repeat the comparison on a Jetson Xavier NX and check both timing and predictions.</p></div>
+  </section>
+<section id="assembler">
+    <h2>SIC Assembler</h2>
+    <p>A two-pass assembler for a seven-instruction subset of SIC.</p>
+    
+        <div><h3>The problem</h3><p>An instruction can refer to a label that appears later. The first pass records addresses. The second resolves labels and emits bytes.</p></div>
+        <div><h3>One decision</h3><p>For STA ALPHA,X with ALPHA at hexadecimal 0024, the opcode is 0C. Setting the index bit changes the address field to 8024. The result is three bytes, 0C 80 24.</p></div>
+        <div><h3>An edge case</h3><p>Reserved memory leaves a gap. The record writer closes the current text record at a gap or when it reaches 30 bytes. Treating the gap as zero-filled data would change the output.</p></div>
+        <div><h3>Scope</h3><p>AI generated the Python implementation. This walkthrough describes the course code. The next check is a test that reserves memory between two instructions and compares both record addresses.</p></div>
+  </section>
+<section id="logic">
+    <h2>Digital Logic</h2>
+    <p>A stopwatch and a Morse encoder in simulation.</p>
+    
+        <div><h3>The two designs</h3><p>The stopwatch tracks elapsed time. The Morse encoder uses a parallel-in, serial-out register to turn a loaded pattern into a timed sequence.</p></div>
+        <div><h3>My role</h3><p>I worked on both Verilog designs individually in simulation.</p></div>
+        <div><h3>What to check next</h3><p>A useful test is to reload a pattern during shifting and inspect the output at each clock edge. The next evidence to add is a timing trace. No board test is claimed.</p></div>
+  </section>
+  <h2>Project topics</h2><ul>
+      <li><a href="#motion">Motion Lab</a>Model comparison and sensor data</li>
+      <li><a href="#assembler">SIC Assembler</a>Instruction encoding in Python</li>
+      <li><a href="#logic">Digital Logic</a>Verilog simulation</li>
+    </ul>
+    <p>Currently learning PyTorch.</p>
+  </main>
+  <footer><a href="mailto:ahmed.khf@outlook.com">ahmed.khf@outlook.com</a> · <a href="https://github.com/ahmed-khf">GitHub</a> · <a href="https://www.linkedin.com/in/ahmed-khaled-202318226/">LinkedIn</a></footer>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ahmed Khaled · Embedded systems &amp; edge AI internships</title>
+  <meta name="description" content="Computer engineering student at AASTMT in Cairo, graduating July 2028. Seeking embedded systems and edge AI internships in Egypt or remotely.">
+  <meta name="theme-color" content="#f5f1e9">
+  <link rel="icon" href="ak.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="instrument.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#work">Skip to projects</a>
+  <header class="wrap">
+    <strong class="mark">AK.</strong>
+    <span>Cairo, Egypt</span>
+    <nav aria-label="Portfolio"><a href="cv.html">CV</a><a href="https://github.com/ahmed-khf/Portfolio">Code</a><a href="mailto:ahmed.khf@outlook.com">Email</a><a href="plain.html">Plain view</a></nav>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="name">
+      <h1 id="name">Ahmed <span>Khaled</span></h1>
+      <img class="hero" width="1536" height="1024" src="gyro.webp"
+        srcset="small.webp 660w, gyro.webp 1220w" sizes="(max-width:700px) 92vw, 55vw"
+        fetchpriority="high" alt="Illustration of a mechanical gyroscope with an orange flywheel">
+      <div class="target">
+        <h2>Embedded systems &amp;<br> edge AI internships</h2>
+        <p>Computer Engineering · AASTMT · July 2028</p>
+      </div>
+      <div class="proof">
+        <a href="#work">Motion Lab <span aria-hidden="true">↘</span></a>
+        <p>Six activities from phone sensors<br>89.65% test accuracy · 1D CNN</p>
+      </div>
+    </section>
+
+    <div id="work" tabindex="-1">
+      <section id="motion" class="project" aria-labelledby="experiment">
+        <div class="visual model" aria-hidden="true">
+          <canvas id="cutaway" width="600" height="468"></canvas>
+          <noscript><img src="gyro.webp" alt="" width="1536" height="1024"></noscript>
+        </div>
+        <div class="story">
+          <p class="eyebrow">01 / Motion Lab</p>
+          <h2 id="experiment">What did the<br> gyroscope add?</h2>
+          <fieldset id="comparison">
+            <legend>1D CNN test accuracy</legend>
+            <label><input type="radio" name="sensors" value="accel"><b>82.83%</b><span>Acceleration only</span></label>
+            <label><input type="radio" name="sensors" value="both" checked><b>89.65%</b><span>Acceleration + rotation</span></label>
+            <output id="correct" aria-live="polite"></output>
+          </fieldset>
+          <p>Adding rotation gave 201 more correct predictions across 2,947 test windows.</p>
+          <noscript><p>2,441 correct with acceleration alone. 2,642 with rotation.</p></noscript>
+        </div>
+        <details>
+      <summary>Read the experiment</summary>
+      <div class="notes">
+        <div><h3>The question</h3><p>Can a model tell walking, climbing stairs, descending stairs, sitting, standing and lying down apart using only a phone’s motion sensors?</p></div>
+        <div><h3>My role</h3><p>I ran and modified the experiment, compared the results and prepared the demo. AI generated most of the implementation under my direction.</p></div>
+        <div><h3>Test design</h3><p>Each 2.56-second window contains 128 readings from six channels. Adjacent windows share half their samples. I kept each person in one split to prevent overlapping readings from crossing into the test set. Training, validation and testing used 17, 4 and 9 people respectively.</p></div>
+        <div><h3>The decision</h3><p>The LSTM got 2,644 of 2,947 test windows right. The 1D CNN got 2,642 right. For the demo I chose the CNN because its median laptop CPU time was 0.210 ms per window, compared with 0.528 ms for the LSTM.</p></div>
+        <div><h3>Where it struggled</h3><p>The LSTM confused sitting and standing in 150 of its 303 errors. With one training run per model, the two-window difference is too small to call a reliable winner.</p></div>
+        <div><h3>Status and next test</h3><p>The demo replays recorded data. The next test is to repeat the comparison on a Jetson Xavier NX and check both timing and predictions.</p></div>
+      </div>
+    </details>
+      </section>
+
+      <section id="assembler" class="project" aria-labelledby="sic-title">
+        <div class="story">
+          <p class="eyebrow">02 / Systems programming</p>
+          <h2 id="sic-title">SIC Assembler</h2>
+          <p class="bytes"><code>STA ALPHA,X → 0C 80 24</code></p>
+          <p>ALPHA at 0x0024</p>
+        </div>
+        <div class="visual rings"><img src="rings.webp" loading="lazy" alt="" width="920" height="613"></div>
+        <details>
+      <summary>Trace the instruction</summary>
+      <div class="notes">
+        <div><h3>The problem</h3><p>An instruction can refer to a label that appears later. The first pass records addresses. The second resolves labels and emits bytes.</p></div>
+        <div><h3>One decision</h3><p>For STA ALPHA,X with ALPHA at hexadecimal 0024, the opcode is 0C. Setting the index bit changes the address field to 8024. The result is three bytes, 0C 80 24.</p></div>
+        <div><h3>An edge case</h3><p>Reserved memory leaves a gap. The record writer closes the current text record at a gap or when it reaches 30 bytes. Treating the gap as zero-filled data would change the output.</p></div>
+        <div><h3>Scope</h3><p>AI generated the Python implementation. This walkthrough describes the course code. The next check is a test that reserves memory between two instructions and compares both record addresses.</p></div>
+      </div>
+    </details>
+      </section>
+
+      <section id="logic" class="project" aria-labelledby="logic-title">
+        <div class="visual dial"><img src="dial.webp" loading="lazy" alt="" width="880" height="495"></div>
+        <div class="story">
+          <p class="eyebrow">03 / Verilog</p>
+          <h2 id="logic-title">Digital Logic</h2>
+          <p>A stopwatch and a Morse encoder in simulation.</p>
+        </div>
+        <details>
+      <summary>Read the design notes</summary>
+      <div class="notes">
+        <div><h3>The two designs</h3><p>The stopwatch tracks elapsed time. The Morse encoder uses a parallel-in, serial-out register to turn a loaded pattern into a timed sequence.</p></div>
+        <div><h3>My role</h3><p>I worked on both Verilog designs individually in simulation.</p></div>
+        <div><h3>What to check next</h3><p>A useful test is to reload a pattern during shifting and inspect the output at each clock edge. The next evidence to add is a timing trace. No board test is claimed.</p></div>
+      </div>
+    </details>
+      </section>
+    </div>
+    <section class="profile" aria-label="Profile and project evidence">
+      <div><h2>About me</h2><p>I’m a computer engineering student at AASTMT’s Smart Village campus in Cairo. I like building things that combine hardware and software.</p>
+    <p>I’m looking for embedded systems and edge AI internships in Egypt or remotely, now and in summer 2027.</p></div>
+      <div><h2>Project topics</h2><ul>
+      <li><a href="#motion">Motion Lab</a>Model comparison and sensor data</li>
+      <li><a href="#assembler">SIC Assembler</a>Instruction encoding in Python</li>
+      <li><a href="#logic">Digital Logic</a>Verilog simulation</li>
+    </ul>
+    <p>Currently learning PyTorch.</p></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <a class="reach" href="mailto:ahmed.khf@outlook.com">Email Ahmed <span aria-hidden="true">↗</span></a>
+      <div><p>Egypt or remote</p>
+        <nav aria-label="More links"><a href="cv.html">CV</a><a href="https://github.com/ahmed-khf">GitHub</a><a href="https://www.linkedin.com/in/ahmed-khaled-202318226/">LinkedIn</a><a href="#top">Top</a></nav>
+      </div>
+    </div>
+    <p class="wrap credit">The mechanical illustrations are conceptual. The Motion Lab timings were measured on a laptop CPU.</p>
+  </footer>
+</body>
+</html>
