@@ -4,9 +4,7 @@ fs.mkdirSync('exports', {recursive:true})
 async function exportWeb(name, source, width) {
   const file = 'exports/' + name + '.webp'
   await sharp('art/' + source + '.png').resize({width}).webp({quality:86}).toFile(file)
-  const data = fs.readFileSync(file).toString('base64')
-  console.log(name, data.length)
-  for(const line of data.match(/.{1,2000}/g)) console.log('WEBP-' + name + '=' + line)
+  console.log(file, fs.statSync(file).size, 'bytes')
 }
 async function main() {
   await exportWeb('gyro','gyro',1220)
